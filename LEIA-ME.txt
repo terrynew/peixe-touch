@@ -1,0 +1,29 @@
+PEIXETOUCH - COMPILACAO PELO GITHUB
+
+Este ZIP contém o projeto-fonte e o workflow para compilar o APK na nuvem.
+Não é um APK pronto.
+
+PASSOS
+1. No navegador, entre em https://github.com e faça login.
+2. Crie um repositório novo chamado PeixeTouch (pode ser privado).
+3. Extraia este ZIP no celular.
+4. Envie o conteúdo extraído para a raiz do repositório, preservando as pastas.
+   É essencial incluir a pasta oculta .github/workflows/android.yml.
+   Se o seletor de arquivos não mostrar pastas ocultas, habilite "mostrar arquivos ocultos"
+   ou crie o arquivo do workflow pelo próprio site do GitHub.
+5. Abra a aba Actions no repositório e habilite GitHub Actions se solicitado.
+6. Selecione "Build PeixeTouch APK" e toque em "Run workflow".
+7. Aguarde terminar com marca verde.
+8. Abra a execução concluída, role até Artifacts e baixe "PeixeTouch-debug".
+9. Extraia o ZIP do artefato. O APK estará em app-debug.apk.
+
+INSTALAR E TESTAR
+1. Instale app-debug.apk.
+2. Abra PeixeTouch e toque no botão de configurações de acessibilidade.
+3. Ative "PeixeTouch - Toques".
+4. No Termux, execute:
+am broadcast -a br.com.terrynew.peixetouch.TAP -p br.com.terrynew.peixetouch --ei x 540 --ei y 1200 --ei duration 100
+
+O comando tenta tocar no ponto 540,1200. A resolução/orientação pode mudar esse ponto.
+"Broadcast completed" sozinho não comprova que o jogo recebeu o toque; observe a reação.
+Se o build falhar, envie o log vermelho da execução.
