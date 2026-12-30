@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">PeixeTouch</string>
+    <string name="service_description">Recebe coordenadas locais do Termux e executa toques quando ativado pelo usuário.</string>
+</resources>
